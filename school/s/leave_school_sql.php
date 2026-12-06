@@ -16,8 +16,9 @@ if(isset($_POST['gr_no']) && isset($_POST['school_leaving_date']))     // check 
 			header("location:leave_school.php?msg=We are unable to find student.");
 		}
 		else{
-			$sql="update gr_list set school_leaving_date='". $_POST['school_leaving_date'] ."' where gr_no=".$_POST['gr_no'];
-            $query=$dbhandler->query($sql);
+			$sql="update gr_list set school_leaving_date=? where gr_no=?";
+            $query=$dbhandler->prepare($sql);
+            $query->execute(array($_POST['school_leaving_date'],$gr_no));
 			$temp=1;
 			header("location:details.php?msg=successful leaving date saved&gr_no=".$_POST['gr_no']);
 		}

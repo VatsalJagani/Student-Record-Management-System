@@ -40,10 +40,10 @@
 					$temp=0;
 					while($r=$query->fetch()){
 						echo '<tr>';
-						echo '<td>'.$r['bank_no'].'</td>';
-						echo '<td>'.$r['bank_name'].'</td>';
-						echo '<td>'.$r['place'].'</td>';
-						echo '<td><a href="update_bank.php?bank_no='.$r['bank_no'].'" class="w3-btn w3-light-blue">Update</a></td>';
+						echo '<td>'.h($r['bank_no']).'</td>';
+						echo '<td>'.h($r['bank_name']).'</td>';
+						echo '<td>'.h($r['place']).'</td>';
+						echo '<td><a href="update_bank.php?bank_no='.h($r['bank_no']).'" class="w3-btn w3-light-blue">Update</a></td>';
 						echo '</tr>';
 						$temp=1;
 					}

@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check PHP syntax
+        run: |
+          php -m | grep -qi pdo_mysql
+          find school -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Start MySQL (preinstalled on the runner, root password "root")
+        run: sudo systemctl start mysql.service
+
+      - name: Start the app
+        env:
+          SRMS_DB_PASSWORD: root
+        run: |
+          cd school
+          php -d output_buffering=4096 -d display_errors=0 -S 127.0.0.1:8099 > "$RUNNER_TEMP/php.log" 2>&1 &
+          sleep 1
+
+      - name: Smoke and security tests
+        env:
+          MYSQL: mysql -uroot -proot
+        run: tests/smoke.sh http://127.0.0.1:8099
+
+      - name: Server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/php.log"

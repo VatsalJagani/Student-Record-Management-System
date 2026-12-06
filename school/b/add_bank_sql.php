@@ -16,7 +16,7 @@ if(isset($_POST['bank_name']) && isset($_POST['place']))
 			$r=$query->execute(array($_POST['bank_name'],$_POST['place']));
         }
         catch(PDOException $e){
-                $msg=$e->getMessage();
+                $msg='Bank details could not be saved, please try again.';
                 $temp=1;
                 header("location:add_bank.php?msg=".$msg);
         }

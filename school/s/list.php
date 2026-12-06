@@ -83,111 +83,74 @@
 				<?php
 					
 					$sql="select * from gr_list as l left outer join students as s on l.sid=s.sid left outer join banks as b on s.bank_no=b.bank_no";
-					
-					if(isset($_GET['q'])){
-						$sql=$sql." where ";
-						if(isset($_GET['current'])){
-							$sql=$sql."school_leaving_date is null";
+					$where=array();
+					$params=array();
+
+					// Columns the find page can search: true = partial match (like), false = exact match
+					$find_columns=array(
+						'name'=>array('s.name',true),
+						'gr_no'=>array('l.gr_no',true),
+						'mother_name'=>array('s.mother_name',true),
+						'gender'=>array('s.gender',false),
+						'cast'=>array('s.cast',false),
+						'bank'=>array('s.bank_no',false),
+						'aadhar_no'=>array('s.aadhar_no',true),
+						'uid_no'=>array('s.uid_no',true),
+						'apl_bpl'=>array('s.apl_bpl',false),
+						'rashan_no'=>array('s.rashan_no',true),
+						'birthdate'=>array('s.birthdate',false),
+						'admission_date'=>array('l.admission_date',true),
+						'std'=>array('l.std',false),
+						'school_leaving_date'=>array('l.school_leaving_date',true),
+					);
+
+					if(isset($_GET['f']) && isset($_GET['find']) && isset($find_columns[$_GET['find']])){
+						$column=$find_columns[$_GET['find']][0];
+						$value=isset($_GET['value']) ? (string)$_GET['value'] : '';
+						if($find_columns[$_GET['find']][1]){
+							$where[]=$column." like ?";
+							$params[]='%'.addcslashes($value,'%_\\').'%';
+						}
+						else{
+							$where[]=$column." = ?";
+							$params[]=$value;
 						}
 					}
-					if(isset($_GET['f'])){
-						$sql=$sql." where ";
-						try{
-							switch($_GET['find']){
-								case 'name':{
-									$sql=$sql."name like '%".$_GET['value']."%'";
-									break;
-									}
-								case 'gr_no':{
-									$sql=$sql."gr_no like '%".$_GET['value']."%'";
-									break;
-									}
-								case 'mother_name':{
-									$sql=$sql."mother_name like '%".$_GET['value']."%'";
-									break;
-									}
-								case 'gender':{
-									$sql=$sql."gender='".$_GET['value']."'";
-									break;
-									}
-								case 'cast':{
-									$sql=$sql."cast='".$_GET['value']."'";
-									break;
-									}
-								case 'bank':{
-									$sql=$sql."bank_no='".$_GET['value']."'";
-									break;
-									}
-								case 'aadhar_no':{
-									$sql=$sql."aadhar_no like '%".$_GET['value']."%'";
-									break;
-									}
-								case 'uid_no':{
-									$sql=$sql."uid_no like '%".$_GET['value']."%'";
-									break;
-									}
-								case 'apl_bpl':{
-									$sql=$sql."apl_bpl='".$_GET['value']."'";
-									break;
-									}
-								case 'rashan_no':{
-									$sql=$sql."rashan_no like '%".$_GET['value']."%'";
-									break;
-									}
-								case 'birthdate':{
-									$sql=$sql."birthdate='".$_GET['value']."'";
-									break;
-									}
-								case 'admission_date':{
-									$sql=$sql."admission_date like '%".$_GET['value']."%'";
-									break;
-									}
-								case 'std':{
-									$sql=$sql."std=".$_GET['value'];
-									break;
-									}
-								case 'school_leaving_date':{
-									$sql=$sql."school_leaving_date like '%".$_GET['value']."%'";
-									break;
-									}
-							}
-							switch($_GET['current']){
-								case "1":{
-									$sql=$sql." and school_leaving_date is null";
-									break;
-								}
-								case "0":{
-									$sql=$sql." and school_leaving_date is not null";
-									break;
-								}
-							}
+					if(isset($_GET['q']) || isset($_GET['f'])){
+						$current=isset($_GET['current']) ? (string)$_GET['current'] : '';
+						if($current==='1'){
+							$where[]="l.school_leaving_date is null";
 						}
-						catch(Exception $ex){
-							header("location:find.php?msg=Internal error occured, Retry later.");
+						else if($current==='0'){
+							$where[]="l.school_leaving_date is not null";
 						}
 					}
-					
-                    $temp=0;
-					$query=$dbhandler->query($sql);
+					if(count($where)>0){
+						$sql=$sql." where ".implode(" and ",$where);
+					}
+
+					$temp=0;
+					$query=$dbhandler->prepare($sql);
+					$query->execute($params);
 					while($r=$query->fetch()){
 						echo '<tr>';
-						echo '<td><a href="details.php?gr_no='.$r['gr_no'].'" class="w3-btn w3-light-blue">More Details</a></td>';
-						echo '<td>'.$r['gr_no'].'</td>';
-						echo '<td>'.$r['name'].'</td>';
-						echo '<td>'.$r['admission_date'].'</td>';
-						echo '<td>'.$r['school_leaving_date'].'</td>';
-						echo '<td>'.$r['std'].'</td>';
-						echo '<td>';if($r['gender']=='M'){echo 'Male';}else{echo 'Female';}'</td>';
-						if($r['birthdate']!=0){echo '<td>'.$r['birthdate'].'</td>';}else{echo '<td></td>';}
-						echo '<td>'.$r['cast'].'</td>';
-						echo '<td>'.$r['mother_name'].'</td>';
-						if($r['aadhar_no']!=0){echo '<td>'.$r['aadhar_no'].'</td>';}else{echo '<td></td>';}
-						if($r['uid_no']!=0){echo '<td>'.$r['uid_no'].'</td>';}else{echo '<td></td>';}
-						if($r['contact_no']!=0){echo '<td>'.$r['contact_no'].'</td>';}else{echo '<td></td>';}
-						echo '<td>';if($r['apl_bpl']=='B'){echo 'BPL';}else if($r['apl_bpl']=='A'){echo 'APL';}'</td>';
-						if($r['rashan_no']!=0){echo '<td>'.$r['rashan_no'].'</td>';}else{echo '<td></td>';}
-						if($r['bank_no']!=0){echo '<td>'.$r['bank_name'].'</td>';}else{echo '<td></td>';}
-						if($r['bank_no']!=0){echo '<td>'.$r['place'].'</td>';}else{echo '<td></td>';}
+						echo '<td><a href="details.php?gr_no='.h($r['gr_no']).'" class="w3-btn w3-light-blue">More Details</a></td>';
+						echo '<td>'.h($r['gr_no']).'</td>';
+						echo '<td>'.h($r['name']).'</td>';
+						echo '<td>'.h($r['admission_date']).'</td>';
+						echo '<td>'.h($r['school_leaving_date']).'</td>';
+						echo '<td>'.h($r['std']).'</td>';
+						echo '<td>';if($r['gender']=='M'){echo 'Male';}else{echo 'Female';}echo '</td>';
+						if($r['birthdate']!=0){echo '<td>'.h($r['birthdate']).'</td>';}else{echo '<td></td>';}
+						echo '<td>'.h($r['cast']).'</td>';
+						echo '<td>'.h($r['mother_name']).'</td>';
+						if($r['aadhar_no']!=0){echo '<td>'.h($r['aadhar_no']).'</td>';}else{echo '<td></td>';}
+						if($r['uid_no']!=0){echo '<td>'.h($r['uid_no']).'</td>';}else{echo '<td></td>';}
+						if($r['contact_no']!=0){echo '<td>'.h($r['contact_no']).'</td>';}else{echo '<td></td>';}
+						echo '<td>';if($r['apl_bpl']=='B'){echo 'BPL';}else if($r['apl_bpl']=='A'){echo 'APL';}echo '</td>';
+						if($r['rashan_no']!=0){echo '<td>'.h($r['rashan_no']).'</td>';}else{echo '<td></td>';}
+						if($r['bank_no']!=0){echo '<td>'.h($r['bank_name']).'</td>';}else{echo '<td></td>';}
+						if($r['bank_no']!=0){echo '<td>'.h($r['place']).'</td>';}else{echo '<td></td>';}
 						echo '</tr>';
 						$temp=1;
 					}

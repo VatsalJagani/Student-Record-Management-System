@@ -60,7 +60,7 @@
 					</tr>
 					<tr>
 						<td style="text-align:right">* Student Name : </td>
-						<td><input type="text" class="w3-input" name="name" value="<?php if($update){echo $r['name'];} ?>" title="Students full name" required /></td>
+						<td><input type="text" class="w3-input" name="name" value="<?php if($update){echo h($r['name']);} ?>" title="Students full name" required /></td>
 					</tr>
 					<tr>
 						<td style="text-align:right">* Gender : </td>
@@ -71,15 +71,15 @@
 					</tr>
 					<tr>
 						<td style="text-align:right">* Birthdate : </td>
-						<td><input type="date" name="birthdate" value="<?php if($update){echo $r['birthdate'];} ?>" title="Either select date of date formate(yyyy-mm-dd)" required/></td>
+						<td><input type="date" name="birthdate" value="<?php if($update){echo h($r['birthdate']);} ?>" title="Either select date of date formate(yyyy-mm-dd)" required/></td>
 					</tr>
 					<tr>
 						<td style="text-align:right">* Mother Name : </td>
-						<td><input type="text" class="w3-input" name="mother_name" value="<?php if($update){echo $r['mother_name'];} ?>" title="Student's mother's name" required/></td>
+						<td><input type="text" class="w3-input" name="mother_name" value="<?php if($update){echo h($r['mother_name']);} ?>" title="Student's mother's name" required/></td>
 					</tr>
 					<tr>
 						<td style="text-align:right">Aadhar no. : </td>
-						<td><input type="text" class="w3-input" name="aadhar_no" value="<?php if($update){if($r['aadhar_no']!=0){echo $r['aadhar_no'];}} ?>" pattern="[0-9]{12}" title="Student's aadhar card no" /></td>
+						<td><input type="text" class="w3-input" name="aadhar_no" value="<?php if($update){if($r['aadhar_no']!=0){echo h($r['aadhar_no']);}} ?>" pattern="[0-9]{12}" title="Student's aadhar card no" /></td>
 					</tr>
 					<tr>
 						<td style="text-align:right">* Select Cast : </td>
@@ -95,7 +95,7 @@
 					</tr>
 					<tr>
 						<td style="text-align:right">UID No. : </td>
-						<td><input type="text" class="w3-input" name="uid_no" value="<?php if($update){if($r['uid_no']!=0){echo $r['uid_no'];}} ?>" pattern="[0-9]{18}" title="Student's UID no" /></td>
+						<td><input type="text" class="w3-input" name="uid_no" value="<?php if($update){if($r['uid_no']!=0){echo h($r['uid_no']);}} ?>" pattern="[0-9]{18}" title="Student's UID no" /></td>
 					</tr>
 					
 					<tr>
@@ -103,11 +103,11 @@
 					</tr>
 					<tr>
 						<td style="text-align:right">Parent's contact no. : </td>
-						<td><input type="text" class="w3-input" name="contact_no" value="<?php if($update){if($r['contact_no']!=0){echo $r['contact_no'];}} ?>" title="Parent's mobile number" /></td>
+						<td><input type="text" class="w3-input" name="contact_no" value="<?php if($update){if($r['contact_no']!=0){echo h($r['contact_no']);}} ?>" title="Parent's mobile number" /></td>
 					</tr>
 					<tr>
 						<td style="text-align:right">Rashan no. : </td>
-						<td><input type="text" class="w3-input" name="rashan_no" value="<?php if($update){if($r['rashan_no']!=0){echo $r['rashan_no'];}} ?>" pattern="[0-9]{15}" title="Rashan no" /></td>
+						<td><input type="text" class="w3-input" name="rashan_no" value="<?php if($update){if($r['rashan_no']!=0){echo h($r['rashan_no']);}} ?>" pattern="[0-9]{15}" title="Rashan no" /></td>
 					</tr>
 					<tr>
 						<td style="text-align:right">APL / BPL : </td>
@@ -129,7 +129,7 @@
 								$query_bank='select * from banks';
 								$result_bank=$dbhandler->query($query_bank);
 								while($row = $result_bank->fetch()) {
-									echo '<option  '; if($update){ if($r['bank_no'] == $row['bank_no']){ echo 'selected '; }} echo 'value="'.$row['bank_no'].'">'.$row['bank_name'].' '.$row['place'].'</option>';
+									echo '<option  '; if($update){ if($r['bank_no'] == $row['bank_no']){ echo 'selected '; }} echo 'value="'.h($row['bank_no']).'">'.h($row['bank_name']).' '.h($row['place']).'</option>';
 								}
 							?>
 						</select>
@@ -137,7 +137,7 @@
 					</tr>
 					<tr>
 						<td style="text-align:right">Bank a/c no. : </td>
-						<td><input type="number" class="w3-input" name="bank_ac_no" value="<?php if($update){echo $r['bank_ac_no'];} ?>" title="Bank a/c number" /></td>
+						<td><input type="number" class="w3-input" name="bank_ac_no" value="<?php if($update){echo h($r['bank_ac_no']);} ?>" title="Bank a/c number" /></td>
 					</tr>
 					<tr>
 						<td colspan="2" style="text-align:center;padding:15px;"><input type="submit" class="w3-btn w3-brown" value=" Submit "></td>
@@ -147,7 +147,7 @@
 						<th class="w3-pale-blue w3-text-red" colspan="2"> &nbsp; * &nbsp; required field</th>
 					</tr>
 				</table>
-				<?php if($update){ echo '<input type="hidden" name="sid" value="'.$_GET['sid'].'" />'; } ?>
+				<?php if($update){ echo '<input type="hidden" name="sid" value="'.h($_GET['sid']).'" />'; } ?>
 			</form>
 		</div>
 		<?php include "../styles/files/footer.php"; ?>

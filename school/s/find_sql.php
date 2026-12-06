@@ -34,7 +34,7 @@ if(isset($_POST['what_select']) && isset($_POST['find_by']))
 				break;
 			}
 		}
-		header('location:list.php?f=1&find='.$_POST['find_by'].'&current='.$_POST['what_select'].'&value='.$val);
+		header('location:list.php?'.http_build_query(array('f'=>1,'find'=>$_POST['find_by'],'current'=>$_POST['what_select'],'value'=>$val)));
 	}
 	catch(Exception $ex){
 		header("location:find.php?msg=Internal error occured, Retry later.");

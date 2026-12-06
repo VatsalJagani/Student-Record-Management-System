@@ -76,19 +76,19 @@
                     $temp=0;
 					while($r=$query->fetch()){
 						echo '<tr>';
-						echo '<td><a href="details.php?sid='.$r['sid'].'" class="w3-btn w3-light-blue">More Details</a></td>';
-						echo '<td>'.$r['name'].'</td>';
-						echo '<td>';if($r['gender']=='M'){echo 'Male';}else{echo 'Female';}'</td>';
-						if($r['birthdate']!=0){echo '<td>'.$r['birthdate'].'</td>';}else{echo '<td></td>';}
-						echo '<td>'.$r['cast'].'</td>';
-						echo '<td>'.$r['mother_name'].'</td>';
-						if($r['aadhar_no']!=0){echo '<td>'.$r['aadhar_no'].'</td>';}else{echo '<td></td>';}
-						if($r['uid_no']!=0){echo '<td>'.$r['uid_no'].'</td>';}else{echo '<td></td>';}
-						if($r['contact_no']!=0){echo '<td>'.$r['contact_no'].'</td>';}else{echo '<td></td>';}
-						echo '<td>';if($r['apl_bpl']=='B'){echo 'BPL';}else if($r['apl_bpl']=='A'){echo 'APL';} else{echo 'Not avialable';}'</td>';
-						if($r['rashan_no']!=0){echo '<td>'.$r['rashan_no'].'</td>';}else{echo '<td></td>';}
-						if($r['bank_no']!=0){echo '<td>'.$r['bank_name'].'</td>';}else{echo '<td></td>';}
-						if($r['bank_no']!=0){echo '<td>'.$r['place'].'</td>';}else{echo '<td></td>';}
+						echo '<td><a href="details.php?sid='.h($r['sid']).'" class="w3-btn w3-light-blue">More Details</a></td>';
+						echo '<td>'.h($r['name']).'</td>';
+						echo '<td>';if($r['gender']=='M'){echo 'Male';}else{echo 'Female';}echo '</td>';
+						if($r['birthdate']!=0){echo '<td>'.h($r['birthdate']).'</td>';}else{echo '<td></td>';}
+						echo '<td>'.h($r['cast']).'</td>';
+						echo '<td>'.h($r['mother_name']).'</td>';
+						if($r['aadhar_no']!=0){echo '<td>'.h($r['aadhar_no']).'</td>';}else{echo '<td></td>';}
+						if($r['uid_no']!=0){echo '<td>'.h($r['uid_no']).'</td>';}else{echo '<td></td>';}
+						if($r['contact_no']!=0){echo '<td>'.h($r['contact_no']).'</td>';}else{echo '<td></td>';}
+						echo '<td>';if($r['apl_bpl']=='B'){echo 'BPL';}else if($r['apl_bpl']=='A'){echo 'APL';} else{echo 'Not avialable';}echo '</td>';
+						if($r['rashan_no']!=0){echo '<td>'.h($r['rashan_no']).'</td>';}else{echo '<td></td>';}
+						if($r['bank_no']!=0){echo '<td>'.h($r['bank_name']).'</td>';}else{echo '<td></td>';}
+						if($r['bank_no']!=0){echo '<td>'.h($r['place']).'</td>';}else{echo '<td></td>';}
 						echo '</tr>';
 						$temp=1;
 					}

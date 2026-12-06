@@ -19,7 +19,7 @@ else if(isset($_POST['bank_name']) && isset($_POST['place']))
 			$r=$query->execute(array($_POST['bank_name'],$_POST['place'],$_GET['bank_no']));
         }
         catch(PDOException $e){
-                $msg=$e->getMessage();
+                $msg='Bank details could not be updated, please try again.';
                 $temp=1;
                 header("location:update_bank.php?msg=".$msg."&bank_no=".$_GET['bank_no']);
         }

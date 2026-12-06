@@ -20,7 +20,8 @@
 				header("location:students.php?msg=We are unable to find student.");
 			}
 			else{
-				$q=$dbhandler->query('select * from banks where bank_no='.$r['bank_no']);
+				$q=$dbhandler->prepare('select * from banks where bank_no=?');
+				$q->execute(array($r['bank_no']));
 				$b=$q->fetch();
 			}
 		}
@@ -42,7 +43,8 @@
 					header("location:students.php?msg=We are unable to find student.");
 				}
 				else{
-					$q=$dbhandler->query('select * from banks where bank_no='.$r['bank_no']);
+					$q=$dbhandler->prepare('select * from banks where bank_no=?');
+					$q->execute(array($r['bank_no']));
 					$b=$q->fetch();
 				}
 			}
@@ -96,58 +98,58 @@
 				</tr>
 				<tr>
 					<td style="text-align:right">Student Name : </td>
-					<td><input type="text" class="w3-input" name="name" title="Students full name" disabled value="<?php echo $r['name']; ?>" /></td>
+					<td><input type="text" class="w3-input" name="name" title="Students full name" disabled value="<?php echo h($r['name']); ?>" /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Gender : </td>
-					<td><input type="text" class="w3-input" name="gender" title="Gender" disabled value="<?php echo $r['gender']; ?>" /></td>
+					<td><input type="text" class="w3-input" name="gender" title="Gender" disabled value="<?php echo h($r['gender']); ?>" /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Birthdate : </td>
-					<td><input type="date" class="w3-input" name="birthdate" title="Birthdate of student" disabled value="<?php echo $r['birthdate']; ?>" /></td>
+					<td><input type="date" class="w3-input" name="birthdate" title="Birthdate of student" disabled value="<?php echo h($r['birthdate']); ?>" /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Mother Name : </td>
-					<td><input type="text" class="w3-input" name="mother_name" title="Student's mother's name" disabled value="<?php echo $r['mother_name']; ?>" /></td>
+					<td><input type="text" class="w3-input" name="mother_name" title="Student's mother's name" disabled value="<?php echo h($r['mother_name']); ?>" /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Aadhar no. : </td>
-					<td><input type="text" class="w3-input" name="aadhar_no" title="Student's aadhar card no" disabled value="<?php echo $r['aadhar_no']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="aadhar_no" title="Student's aadhar card no" disabled value="<?php echo h($r['aadhar_no']); ?>"  /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Cast : </td>
-					<td><input type="text" class="w3-input" name="cast" pattern="[0-9]{12}" title="Student's aadhar card no" disabled value="<?php echo $r['cast']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="cast" pattern="[0-9]{12}" title="Student's aadhar card no" disabled value="<?php echo h($r['cast']); ?>"  /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">UID No. : </td>
-					<td><input type="text" class="w3-input" name="uid_no" title="Student's UID no" disabled value="<?php echo $r['uid_no']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="uid_no" title="Student's UID no" disabled value="<?php echo h($r['uid_no']); ?>"  /></td>
 				</tr>
 				
 				<tr>
 					<td style="text-align:right">Parent's contact no. : </td>
-					<td><input type="text" class="w3-input" name="contact_no" title="Parent's mobile number" disabled value="<?php echo $r['contact_no']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="contact_no" title="Parent's mobile number" disabled value="<?php echo h($r['contact_no']); ?>"  /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Rashan no. : </td>
-					<td><input type="text" class="w3-input" name="rashan_no" title="Rashan no" disabled value="<?php echo $r['rashan_no']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="rashan_no" title="Rashan no" disabled value="<?php echo h($r['rashan_no']); ?>"  /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">APL / BPL : </td>
-					<td><input type="text" class="w3-input" name="apl_bpl" title="APL or BPL" disabled value="<?php echo $r['apl_bpl']; ?>" /></td>
+					<td><input type="text" class="w3-input" name="apl_bpl" title="APL or BPL" disabled value="<?php echo h($r['apl_bpl']); ?>" /></td>
 				</tr>
 				
 				
 				<tr>
 					<td style="text-align:right">Bank : </td>
-					<td><input type="text" class="w3-input" name="bank" title="Student's bank details"  disabled value="<?php echo $b['bank_name']; ?>  <?php echo $b['place']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="bank" title="Student's bank details"  disabled value="<?php echo h($b['bank_name']); ?>  <?php echo h($b['place']); ?>"  /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Bank a/c no. : </td>
-					<td><input type="text" class="w3-input" name="bank_ac_no" title="Bank a/c number" disabled value="<?php echo $r['bank_ac_no']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="bank_ac_no" title="Bank a/c number" disabled value="<?php echo h($r['bank_ac_no']); ?>"  /></td>
 				</tr>
 				<tr>
-					<td style="text-align:center;padding:15px;"><a href="add_student.php?sid=<?php echo $r['sid']; ?>" class="w3-btn w3-light-blue">Update</a></td>
-					<td style="text-align:center;padding:15px;"><a class="w3-btn w3-red" onclick="deleteStudent(<?php echo $r['sid']; ?>)">Delete</a></td>
+					<td style="text-align:center;padding:15px;"><a href="add_student.php?sid=<?php echo h($r['sid']); ?>" class="w3-btn w3-light-blue">Update</a></td>
+					<td style="text-align:center;padding:15px;"><a class="w3-btn w3-red" onclick="deleteStudent(<?php echo h($r['sid']); ?>)">Delete</a></td>
 				</tr>
 				
 				
@@ -158,28 +160,28 @@
 				
 				<tr>
 					<td style="text-align:right">GR no. : </td>
-					<td><input type="text" class="w3-input" name="gr_no" title="Student's GR no." disabled value="<?php echo $rr['gr_no']; ?>"  /></td>
+					<td><input type="text" class="w3-input" name="gr_no" title="Student's GR no." disabled value="<?php echo h($rr['gr_no']); ?>"  /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">School Admission Date : </td>
-					<td><input type="date" class="w3-input" name="admission_date" title="school admission date" disabled value="<?php echo $rr['admission_date']; ?>" /></td>
+					<td><input type="date" class="w3-input" name="admission_date" title="school admission date" disabled value="<?php echo h($rr['admission_date']); ?>" /></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">STD : </td>
-					<td><input type="text" class="w3-input" name="std" title="std" disabled value="<?php echo $rr['std']; ?>" /></td>
+					<td><input type="text" class="w3-input" name="std" title="std" disabled value="<?php echo h($rr['std']); ?>" /></td>
 				</tr>
 				<?php if($rr['school_leaving_date']!=null){ ?>
 				<tr>
 					<td style="text-align:right">School Leaving Date : </td>
-					<td><input type="date" class="w3-input" name="school_leaving_date" title="school leaving date" disabled value="<?php echo $rr['school_leaving_date']; ?>" /></td>
+					<td><input type="date" class="w3-input" name="school_leaving_date" title="school leaving date" disabled value="<?php echo h($rr['school_leaving_date']); ?>" /></td>
 				</tr>
 				<tr>
-					<td style="text-align:center;padding:15px;"><a href="admission.php?sid=<?php echo $rr['sid']; ?>" class="w3-btn w3-light-blue">Join School Again School</a></td>
+					<td style="text-align:center;padding:15px;"><a href="admission.php?sid=<?php echo h($rr['sid']); ?>" class="w3-btn w3-light-blue">Join School Again School</a></td>
 				<?php }else{ ?>
 				<tr>
-					<td style="text-align:center;padding:15px;"><a href="leave_school.php?gr_no=<?php echo $rr['gr_no']; ?>" class="w3-btn w3-light-blue">Leave School</a></td>
+					<td style="text-align:center;padding:15px;"><a href="leave_school.php?gr_no=<?php echo h($rr['gr_no']); ?>" class="w3-btn w3-light-blue">Leave School</a></td>
 				<?php }	?>
-					<td style="text-align:center;padding:15px;"><a class="w3-btn w3-red" onclick="deleteGR(<?php echo $rr['gr_no']; ?>)">Delete General Register Entry</a></td>
+					<td style="text-align:center;padding:15px;"><a class="w3-btn w3-red" onclick="deleteGR(<?php echo h($rr['gr_no']); ?>)">Delete General Register Entry</a></td>
 				</tr>
 				<?php }	?>		
 			</table>
@@ -224,7 +226,7 @@
 		function deleteStudent(sid){
 			document.getElementById("delStudent").style.display='block';
 			document.getElementById("sid_d").value=sid;
-			document.getElementById("name_d").value='<?php echo $r['name']; ?>';
+			document.getElementById("name_d").value=<?php echo js($r['name'] ?? ''); ?>;
 		}
 		function deleteGR(gr_no){
 			document.getElementById("delGR").style.display='block';

@@ -28,7 +28,7 @@ if(isset($_POST['all']))
 		header('location:std_upgrade.php?msg=Operation Successfully commpleted. ');
 	}
 	catch(Exception $ex){
-		header("location:std_upgrade.php?msg=Internal error occured, Retry later.".$ex->getMessage());
+		header("location:std_upgrade.php?msg=Internal error occured, Retry later.");
 	}
 }
 else{

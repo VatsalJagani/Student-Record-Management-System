@@ -51,7 +51,7 @@
 			<li class="w3-right"><a href="../b/bank_details.php">Banks</a></li>
 		</ul>
 		<div class="w3-container" id="body_writing">
-			<form action="admission_sql.php?sid=<?php echo $_GET['sid']; ?>" method="post">
+			<form action="admission_sql.php?sid=<?php echo h($_GET['sid']); ?>" method="post">
 				<table class="w3-table w3-card-4">
 					<tr>
 						<th class="w3-teal" colspan="2" style="text-align:center">Admission Form</th>

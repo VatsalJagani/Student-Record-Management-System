@@ -61,22 +61,22 @@
 				</tr>
 				<tr>
 					<td style="text-align:right">Total students in list : &emsp;&emsp; </td>
-					<td style="text-align:left"><?php echo $r1['total_st']; ?></td>
+					<td style="text-align:left"><?php echo h($r1['total_st']); ?></td>
 					<td style="text-align:center"><a href="students.php" class="w3-btn w3-light-blue">Student List</a></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Total students in General Register : &emsp;&emsp; </td>
-					<td style="text-align:left"><?php echo $r2['total_gr']; ?></td>
+					<td style="text-align:left"><?php echo h($r2['total_gr']); ?></td>
 					<td style="text-align:center"><a href="list.php" class="w3-btn w3-light-blue">General Register</a></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Last General Register No. : &emsp;&emsp; </td>
-					<td style="text-align:left"><?php echo $r3['max_gr']; ?></td>
-					<td style="text-align:center"><a href="details.php?gr_no=<?php echo $r3['max_gr']; ?>" class="w3-btn w3-light-blue">Get Last student's Details</a></td>
+					<td style="text-align:left"><?php echo h($r3['max_gr']); ?></td>
+					<td style="text-align:center"><a href="details.php?gr_no=<?php echo h($r3['max_gr']); ?>" class="w3-btn w3-light-blue">Get Last student's Details</a></td>
 				</tr>
 				<tr>
 					<td style="text-align:right">Total current student : &emsp;&emsp; </td>
-					<td style="text-align:left"><?php echo $r4['total_cr']; ?></td>
+					<td style="text-align:left"><?php echo h($r4['total_cr']); ?></td>
 					<td style="text-align:center"><a href="list.php?q=1&current=1" class="w3-btn w3-light-blue">Current avilable student List</a></td>
 				</tr>
 				
@@ -88,7 +88,7 @@
 				?>
 				<tr>
 					<td style="text-align:right">STD. <?php echo $i; ?> : &emsp;&emsp; </td>
-					<td style="text-align:left"><?php echo $rs[$i]['total_c']; ?></td>
+					<td style="text-align:left"><?php echo h($rs[$i]['total_c']); ?></td>
 					<td style="text-align:center"><a href="list.php?f=1&current=1&find=std&value=<?php echo $i; ?>" class="w3-btn w3-light-blue">STD-<?php echo $i; ?></a></td>
 				</tr>
 				<?php $i++;} ?>
