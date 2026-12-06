@@ -30,7 +30,7 @@
 			<li class="w3-right"><a href="../s/home.php">Student Details</a></li>
 		</ul>
 		<div class="w3-container" id="body_writing">
-			<form action="update_bank_sql.php?bank_no=<?php echo $_GET['bank_no']; ?>" method="post">
+			<form action="update_bank_sql.php?bank_no=<?php echo h($_GET['bank_no']); ?>" method="post">
 				<table class="w3-table w3-card-4">
 					<tr>
 						<th class="w3-teal" colspan="2" style="text-align:center">Update Bank</th>
@@ -65,8 +65,8 @@
                     header("location:bank_details.php?msg=bank not available check again");
                 }
 				else{
-					echo 'document.getElementById("bank_name").value="'. $r['bank_name'] .'";';
-					echo 'document.getElementById("place").value="'. $r['place'] .'";';
+					echo 'document.getElementById("bank_name").value='. js($r['bank_name']) .';';
+					echo 'document.getElementById("place").value='. js($r['place']) .';';
 				}
 			?>
 			}

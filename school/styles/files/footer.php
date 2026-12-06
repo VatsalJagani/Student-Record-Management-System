@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/security.php'; ?>
 <!--School software for store records of students
 		Developer - Vatsal Jagani
 					vatsaljagani@gmail.com
@@ -8,7 +9,7 @@
                 if(isset($_GET['msg']))
                 {
 					echo '<div style="text-align:right"><input class="w3-btn w3-deep-purple w3-text-black w3-hover-black" type="button" value="&times;" onclick="closeMsg()" /></div>';
-                    echo '</br>'.$_GET['msg'].'</br>';
+                    echo '</br>'.h($_GET['msg']).'</br>';
                 }
                 ?>
 				

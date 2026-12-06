@@ -47,7 +47,7 @@
 </br>==========================================================================================================================
 				<br/>
 			</div>
-			<a href="readMe.md" class="w3-center w3-text-pink"><h2>More help >>></h2></a>
+			<a href="README.md" class="w3-center w3-text-pink"><h2>More help >>></h2></a>
 		</div>
 	<?php include "styles/files/footer-for-home.php"; ?>
 	</body>

@@ -111,7 +111,7 @@
 								$query_bank='select * from banks';
 								$result_bank=$dbhandler->query($query_bank);
 								while($row = $result_bank->fetch()) {
-									echo '<option  value="'.$row['bank_no'].'">'.$row['bank_name'].' '.$row['place'].'</option>';
+									echo '<option  value="'.h($row['bank_no']).'">'.h($row['bank_name']).' '.h($row['place']).'</option>';
 								}
 							?>
 						</select>

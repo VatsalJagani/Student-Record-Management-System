@@ -86,7 +86,7 @@ if(isset($_POST['name']) && isset($_POST['mother_name']) && isset($_POST['birthd
 			}
         }
         catch(PDOException $e){
-                header("location:add_student.php?msg=Data error occured try again..!".$e->getMessage());
+                header("location:add_student.php?msg=Data error occured try again..!");
 				$temp=0;
         }
         if($temp == 1){

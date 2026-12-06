@@ -35,7 +35,7 @@
 					
 					<tr>
 						<td style="text-align:right">* GR no. : </td>
-						<td><input type="number" class="w3-input" name="gr_no" id="gr_no" value="<?php if(isset($_GET['gr_no'])){ echo $_GET['gr_no']; } ?>" title="Students GR no." required /></td>
+						<td><input type="number" class="w3-input" name="gr_no" id="gr_no" value="<?php if(isset($_GET['gr_no'])){ echo h($_GET['gr_no']); } ?>" title="Students GR no." required /></td>
 					</tr>
 					<tr>
 						<td style="text-align:right">* School leaving Date : </td>
