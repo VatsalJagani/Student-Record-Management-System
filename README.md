@@ -4,6 +4,10 @@
 ## Author :
 Vatsal Jagani
 
+## ARCHIVAL NOTE
+
+Repo is not actively maintained. If you wish to use it, please make sure you update dependacies and code and stuff before start using to ensure security.
+
 
 ## Manual
 -> Install xampp server (Download online latest version)
